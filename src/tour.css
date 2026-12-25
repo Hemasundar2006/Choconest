@@ -281,3 +281,6 @@ footer {
     display: none;
   }
 }
+.offer-price{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:clamp(16px,1.5vw,22px)}
+.offer-price del{color:#73655c;font-size:.8em}
+.offer-price span{background:#762639;color:white;padding:3px 6px;border-radius:5px;font:600 10px Arial;text-transform:uppercase}

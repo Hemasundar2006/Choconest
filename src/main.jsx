@@ -11,7 +11,7 @@ import {
   flavours,
   sizes,
 } from "./catalog";
-import { businessNumber, instagramURL, prices, boxPrices } from "./config";
+import { businessNumber, instagramURL, prices, boxPrices, oldPrices } from "./config";
 import "./style.css";
 import Walk from "./Walk";
 import "./tour.css";
@@ -52,6 +52,14 @@ function useSaved(key) {
   }, [value, key]);
   return [value, set];
 }
+function Price({i}) {
+  const sale=oldPrices[i]>prices[i];
+  return <div className="offer-price">
+    {sale && <del>₹{oldPrices[i]}</del>}
+    <strong>₹{prices[i]}</strong>
+    {sale && <span>Offer</span>}
+  </div>
+}
 function Card({ i, selected, onSave, detail, add }) {
   return (
     <article>
@@ -70,7 +78,7 @@ function Card({ i, selected, onSave, detail, add }) {
       >
         <Icon name="heart" />
       </button>
-      <h3>{names[i]}</h3>₹{prices[i]}
+      <h3>{names[i]}</h3><Price i={i}/>
       <button className="btn" onClick={() => (i === 4 ? detail(i) : add(i))}>
         <Icon name="bag" /> {i === 4 ? "Personalise" : "Add to Cart"}
       </button>
@@ -106,7 +114,8 @@ function Popup({ title, close, children }) {
 }
 function App() {
   const [fav, setFav] = useSaved("cnFav"),
-    [cart, setCart] = useSaved("cnCart");
+    [savedCart, setCart] = useSaved("cnCart");
+  const cart = savedCart.map(item=>({...item,price:prices[item.i]??item.price}));
   const [page, setPage] = useState(""),
     [menu, setMenu] = useState(false),
     [slide, setSlide] = useState(0);
@@ -285,7 +294,7 @@ function App() {
             alt={names[index]}
             style={{ aspectRatio: "auto", borderRadius: 12 }}
           />
-          <h3>₹{prices[index]}</h3>
+          <Price i={index}/>
           <form
             id="item"
             onSubmit={(e) => {

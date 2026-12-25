@@ -9,7 +9,7 @@ const stops = [
     "View product",
     [3, 3, 4, 4, 3, 3, 4, 4][i],
   ]),
-  ["Sample prices", "The menu", "Shop all chocolates", 5],
+  ["Special offers", "The menu", "Shop all chocolates", 2],
   ["Customisation", "Your box, your way", "Build your box", 6],
 ];
 const end = stops.length - 1;

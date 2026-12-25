@@ -2,7 +2,7 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { names } from "./catalog";
-import { prices } from "./config";
+import { prices, oldPrices } from "./config";
 
 export async function boutique(canvas) {
   const loader = new T.TextureLoader();
@@ -158,6 +158,25 @@ export async function boutique(canvas) {
       c.fillStyle = fg;
       c.textAlign = "center";
       c.textBaseline = "middle";
+      if(lines[0]==="Special Offers"){
+        c.font="bold 68px Georgia";
+        c.fillText(lines[0],W/2,82);
+        names.forEach((name,i)=>{
+          const row=212+i*108;
+          c.textAlign="left";c.fillStyle=fg;c.font="48px Georgia";
+          c.fillText(name,40,row,535);
+          c.textAlign="right";
+          if(oldPrices[i]>prices[i]){
+            c.font="42px Georgia";c.fillStyle="#796a62";
+            const old="₹"+oldPrices[i];
+            c.fillText(old,765,row);
+            c.fillRect(760-c.measureText(old).width,row-2,c.measureText(old).width+10,4);
+          }
+          c.font="bold 53px Georgia";c.fillStyle="#762639";
+          c.fillText("₹"+prices[i],976,row);
+        });
+        return;
+      }
       c.font =
         Math.min(
           (H / lines.length) * 0.69,
@@ -460,7 +479,7 @@ export async function boutique(canvas) {
   shadow(scene, 0, 0.005, -24, 7, 3);
   sign(
     scene,
-    ["Sample menu", ...names.map((n, i) => n + "   ₹" + prices[i])],
+    ["Special Offers", ...names],
     -0.65,
     1.69,
     -23.7,
