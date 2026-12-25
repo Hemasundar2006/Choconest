@@ -1,0 +1,283 @@
+html {
+  --ink: #122d25;
+  --paper: #f9f8f3;
+  --rust: #7a3043;
+  --head: 74px;
+  scroll-padding-top: var(--head);
+}
+header {
+  height: var(--head);
+  background: #102720;
+  color: #fffdf6;
+  padding: 0 4vw;
+}
+.wordmark {
+  font: normal 34px Georgia;
+  letter-spacing: -1.6px;
+}
+nav {
+  font-size: 15px;
+}
+nav a:hover,
+nav button:hover,
+footer a:hover,
+footer button:hover {
+  color: #e5ceac;
+}
+.tools b {
+  background: #efe3cd;
+  color: #18362b;
+}
+.walk {
+  height: 1030svh;
+  background: #102720;
+}
+.stage canvas,
+.stage .fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage .rail button {
+  height: min(4vh, 30px);
+}
+.stage .shade {
+  background:
+    linear-gradient(0deg, #04140ff2, transparent 34%),
+    linear-gradient(32deg, #04140fbc, transparent 37%);
+}
+.stage {
+  position: sticky;
+  top: var(--head);
+  height: calc(100svh - var(--head));
+  overflow: hidden;
+  color: white;
+  isolation: isolate;
+}
+.frame,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame {
+  visibility: hidden;
+  transform-origin: 50% 48%;
+}
+.frame:first-child {
+  visibility: visible;
+}
+.shade {
+  background:
+    linear-gradient(0deg, #06110eee, transparent 43%),
+    linear-gradient(26deg, #03110cb0, transparent 43%);
+  pointer-events: none;
+}
+.walkinfo {
+  position: absolute;
+  left: 5vw;
+  bottom: 6%;
+  animation: rise 0.5s both;
+}
+.chapter,
+.walknav span {
+  font: 600 11px Arial;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.walk h1 {
+  font: normal clamp(40px, 5vw, 90px)/1 Georgia;
+  letter-spacing: -0.045em;
+  margin: 12px 0 22px;
+}
+.actions,
+.walknav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.actions button {
+  font: 500 15px Arial;
+  border-bottom: 1px solid #ffffff88;
+  padding: 6px 0;
+}
+.actions button:first-child {
+  border: 0;
+  background: #faf8ef;
+  color: #112d25;
+  border-radius: 40px;
+  padding: 16px 25px;
+  font-weight: 600;
+}
+.walknav {
+  position: absolute;
+  right: 4vw;
+  bottom: 6%;
+  gap: 13px;
+}
+.walknav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff99;
+  font-size: 22px;
+}
+.walknav button:disabled {
+  opacity: 0.35;
+}
+.rail {
+  position: absolute;
+  right: 3vw;
+  top: 45%;
+  transform: translateY(-50%);
+  display: grid;
+  background: #0d221c66;
+  border-radius: 25px;
+  padding: 8px 0;
+}
+.rail button {
+  width: 36px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.rail button:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+.rail button[aria-current]:before,
+.rail button:hover:before {
+  background: white;
+  box-shadow: 0 0 0 4px #ffffff40;
+}
+.pink,
+.bar,
+#reviews article {
+  background: #e9eee8;
+}
+footer {
+  background: #102720;
+}
+.btn:hover,
+#sizes [aria-pressed="true"] {
+  background: #6b2337;
+}
+#build > img {
+  object-position: 18% center;
+}
+#build {
+  min-height: calc(100svh - var(--head));
+}
+#build > div {
+  padding: 3vw 5vw;
+}
+#build > img {
+  aspect-ratio: auto;
+  min-width: 0;
+}
+.handle {
+  display: block;
+  font: 18px Arial;
+  letter-spacing: 0;
+  margin-top: 12px;
+}
+@media (max-width: 950px) {
+  nav.open {
+    background: #102720;
+    text-align: left;
+  }
+  nav button {
+    text-align: left;
+  }
+  .walknav span {
+    display: none;
+  }
+  .wordmark {
+    font-size: 27px;
+  }
+}
+@media (max-width: 740px) {
+  html {
+    --head: 62px;
+  }
+  .walk {
+    height: 920svh;
+  }
+  .walkinfo {
+    bottom: 5%;
+    right: 4vw;
+  }
+  .walk h1 {
+    font-size: clamp(30px, 8vw, 54px);
+    margin: 11px 0 18px;
+  }
+  .walknav {
+    top: 14px;
+    bottom: auto;
+    background: #10272088;
+    border-radius: 35px;
+    gap: 5px;
+  }
+  .walknav button {
+    width: 36px;
+    height: 36px;
+  }
+  .chapter {
+    font-size: 10px;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .actions button {
+    font-size: 13px;
+  }
+  .actions button:first-child {
+    padding: 14px 16px;
+  }
+  .frame:first-child {
+    height: 72%;
+    top: 10%;
+    object-position: 50% 50%;
+    mask-image: linear-gradient(transparent, #000 14%, #000 78%, transparent);
+  }
+  .frame:nth-child(5) {
+    height: 66%;
+    top: 5%;
+    mask-image: linear-gradient(transparent, #000 10%, #000 91%, transparent);
+  }
+  #build > div {
+    padding: 22px 6% 38px;
+  }
+  #build > img {
+    height: 40svh;
+    object-position: 15% center;
+  }
+  nav.open {
+    max-height: 80svh;
+    overflow: auto;
+  }
+  .rail {
+    right: 2vw;
+  }
+}
+@media (max-height: 540px) {
+  .walkinfo {
+    bottom: 4%;
+  }
+  .walk h1 {
+    font-size: 32px;
+    margin: 6px 0;
+  }
+  .actions button:first-child {
+    padding: 10px 15px;
+  }
+  .rail {
+    display: none;
+  }
+}
